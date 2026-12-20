@@ -1,0 +1,26 @@
+[project]
+name = "ecb-policy-tracker"
+version = "0.1.0"
+description = "Is the ECB too tight or too loose? Taylor-rule benchmarks and real rates from official ECB data."
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "statsmodels>=0.14",
+    "matplotlib>=3.8",
+    "requests>=2.31",
+    "tabulate>=0.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ecb_tracker"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
